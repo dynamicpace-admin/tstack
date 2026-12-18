@@ -37,6 +37,7 @@ Send this brief in round 1:
 
 ```
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
+Do not run `git fetch`. Do not delete your folder or run `rm -rf` or any other destructive command; the lead cleans up.
 Repo: <abs path>
 Base: <sha> (diff with `git diff <base> [-- <paths>]`, plus untracked files in `git status --short`)
 Intent: <1-2 sentences>

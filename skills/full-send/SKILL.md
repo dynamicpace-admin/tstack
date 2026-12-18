@@ -19,8 +19,12 @@ Only assume this autonomy when the user explicitly says "full send".
 
 ## Steps
 
-1. **Finish the change:** Create a branch if on the default branch. Make the
-   smallest change that solves the goal.
+1. **Finish the change:** If on the default branch, or in a checkout that
+   other threads use, create a new branch in its own git worktree rather than
+   switching branches there (a T3 Code thread worktree already counts). Make
+   the smallest change that solves the goal. Stage files by path after
+   checking `git diff <file>`, never `git add -A` or `git add .`: other
+   threads and scripts leave changes in shared folders.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
    they clear the repo's testing bar.
@@ -34,7 +38,15 @@ Only assume this autonomy when the user explicitly says "full send".
 5. **Merge:** When the merge gate passes, merge via the repo's normal method
    (never `--admin`). If a merge queue or auto-merge is used, wait until GitHub
    shows the PR as merged.
-6. **Report:** Share the PR link, merge commit, proof, and decisions made.
+6. **Clean up:** Once GitHub shows the PR as merged, delete this task's
+   branch on the remote if the merge left it. Remove any git worktree this
+   task created with `git worktree remove`, then delete its local branch; never
+   force-remove a worktree holding changes you did not make. Leave a T3 Code
+   thread worktree and its branch to T3. Stop processes this task started, by
+   their recorded PID or task ID.
+7. **Settle and report:** In T3 Code, settle the thread with
+   `t3_thread_organize` as your last tool call. Then share the PR link, merge
+   commit, proof, decisions made, and what was cleaned up.
 
 ## Merge gate
 

@@ -33,15 +33,45 @@ For code reviews or `council N`, ask each delegate for a score out of 10. Tell
 them to flag low-value or redundant tests and not deduct points for missing
 permanent tests on narrow fixes or UI polish when proof is provided.
 
+## Brief
+
+Other threads merge to the default branch while a council runs. In every brief:
+
+- Give the base as a commit hash (`git diff <hash>..HEAD`) and say "do not run
+  `git fetch`". Rebase between rounds, never during one. If a finding names
+  files the branch never touched, check `git log HEAD..origin/<base>` before
+  acting on it.
+- Tell Codex delegates: "Do not delete your folder, and do not run `rm -rf` or
+  any other destructive command; the lead cleans up afterwards." Codex holds
+  those for an approval nobody can give, and the review is lost. Delete their
+  temp folders yourself once results arrive.
+
 ## Running rounds
 
 - Verify each delegate's findings against the code as results arrive, but do
   not edit files until all delegates finish the round.
 - Fix real bugs and run fresh rounds until every delegate hits `N/10` (or is
-  satisfied).
+  satisfied), within the round budget below.
 - Fight scope creep: never add tests or helpers just to chase nits or higher
   scores. If the PR size starts to grow meaningfully from review changes, stop
   immediately and check with the user.
+
+## Round budget
+
+Fresh reviewers keep finding rarer edge cases, often in code added to answer
+the previous round, so scores plateau.
+
+- From round 3 on, run re-check rounds: give each delegate its own previous
+  findings to verify, and ask it to review only the diff since then.
+- After round 3 (round 5 for security, auth, permissions, data loss or
+  concurrency, or if the user asks), run one final scoped round: say "LAST
+  round: report only a concrete wrong result" (data loss, a stuck control, a
+  broken caller). Fix only those, preferring the reviewer's own minimal fix.
+  Have only the reviewers who raised them verify, then stop.
+- List everything left under "What remains" in the report. Running out of
+  rounds is not approval.
+- If one member's score stops moving while the others pass, tell the user
+  early rather than spending more rounds on it.
 
 ## Reporting
 

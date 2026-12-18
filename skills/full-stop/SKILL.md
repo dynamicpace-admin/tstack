@@ -19,8 +19,12 @@ merge it.
 
 ## Steps
 
-1. **Finish the change:** Create a branch if on the default branch. Make the
-   smallest change that solves the goal.
+1. **Finish the change:** If on the default branch, or in a checkout that
+   other threads use, create a new branch in its own git worktree rather than
+   switching branches there (a T3 Code thread worktree already counts). Make
+   the smallest change that solves the goal. Stage files by path after
+   checking `git diff <file>`, never `git add -A` or `git add .`: other
+   threads and scripts leave changes in shared folders.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
    they clear the repo's testing bar.
