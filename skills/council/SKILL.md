@@ -17,9 +17,17 @@ Gemini Neon is the Gemini member. In T3 Code it runs on the Antigravity
 provider. Resolve it each time: pick the highest-versioned Neon model in
 `orchestrator_capabilities` (for example `gemini-4-neon`), not the orchestrator
 variant. Do not hardcode a version. Set its `thought_level` to `high`. Label it
-"Gemini Neon" in the results table. If Gemini is not reachable or Neon fails,
-say so and carry on with the two remaining members. Do not swap in another
-model.
+"Gemini Neon" in the results table.
+
+If Neon's token, quota or usage limit is reached (the delegate fails with a
+rate limit, quota, usage limit, resource exhausted or 429 error), retry that
+seat once on the highest-versioned Carbon model (for example
+`gemini-4-carbon`, not the orchestrator variant) with `thought_level` `high`.
+Say Neon hit its limit, and label the seat "Gemini Carbon (Neon limit)" in the
+results table. Keep using Carbon for the rest of the council; do not retry Neon
+each round. If Gemini is unreachable, Neon fails for any other reason, or
+Carbon fails too, say so and carry on with the two remaining members. Do not
+swap in any other model.
 
 For code reviews or `council N`, ask each delegate for a score out of 10. Tell
 them to flag low-value or redundant tests and not deduct points for missing
